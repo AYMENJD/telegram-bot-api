@@ -536,7 +536,7 @@ int main(int argc, char *argv[]) {
 
   sched.start();
 
-  double next_watchdog_kick_time = start_time;
+  double next_watchdog_kick_time = start_time + 600;
   double next_cron_time = start_time;
   double last_dump_time = start_time - 1000.0;
   bool close_flag = false;
@@ -599,7 +599,7 @@ int main(int argc, char *argv[]) {
                                                   [] { ServerCpuStat::update(td::Time::now()); });
     }
 
-    if (now >= start_time + 600) {
+    if (now >= next_watchdog_kick_time) {
       auto guard = sched.get_main_guard();
       send_closure(watchdog_id, &Watchdog::kick);
       next_watchdog_kick_time = now + WATCHDOG_TIMEOUT / 10;
