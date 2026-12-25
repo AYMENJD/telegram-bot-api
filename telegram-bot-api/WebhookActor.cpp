@@ -228,7 +228,7 @@ td::Status WebhookActor::create_connection(td::BufferedFd<td::SocketFd> fd) {
   auto id = connections_.create(Connection());
   auto *conn = connections_.get(id);
   conn->actor_id_ = td::create_actor<td::HttpOutboundConnection>(
-      PSLICE() << "Connect:" << id, std::move(fd), std::move(ssl_stream), 0, 50, 60,
+      PSLICE() << "Connect:" << id, std::move(fd), std::move(ssl_stream), MAX_IN_MEMORY_RESPONSE_SIZE, 50, 60,
       td::ActorShared<td::HttpOutboundConnection::Callback>(actor_id(this), id),
       SharedData::get_slow_outgoing_http_scheduler_id());
   conn->ip_generation_ = ip_generation_;

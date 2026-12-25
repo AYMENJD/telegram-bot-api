@@ -71,6 +71,7 @@ class WebhookActor final : public td::HttpOutboundConnection::Callback {
 
  private:
   static constexpr std::size_t MIN_PENDING_UPDATES_WARNING = 50;
+  static constexpr std::size_t MAX_IN_MEMORY_RESPONSE_SIZE = 1 << 14;
   static constexpr td::int32 IP_ADDRESS_CACHE_TIME = 30 * 60;  // 30 minutes
   static constexpr td::int32 WEBHOOK_MAX_RESEND_TIMEOUT = 60;
   static constexpr td::int32 WEBHOOK_DROP_TIMEOUT = 60 * 60 * 23;
