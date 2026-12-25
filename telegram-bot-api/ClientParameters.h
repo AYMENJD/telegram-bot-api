@@ -68,38 +68,43 @@ struct SharedData {
     return 5;
   }
 
+  static td::int32 get_incoming_http_scheduler_id() {
+    // the thread for incoming HTTP connections
+    return 6;
+  }
+
   static td::int32 get_slow_incoming_http_scheduler_id() {
     // the thread for slow incoming HTTP connections
-    return 6;
+    return 7;
   }
 
   static td::int32 get_slow_outgoing_http_scheduler_id() {
     // the thread for slow outgoing HTTP connections
-    return 7;
+    return 8;
   }
 
   static td::int32 get_dns_resolver_scheduler_id() {
     // the thread for DNS resolving
-    return 8;
+    return 9;
   }
 
   static td::int32 get_binlog_scheduler_id() {
     // the thread for TQueue and webhook binlogs
-    return 9;
+    return 10;
   }
 
   static td::int32 get_webhook_certificate_scheduler_id() {
     // the thread for webhook certificate processing
-    return 10;
+    return 11;
   }
 
   static td::int32 get_statistics_thread_id() {
     // the thread for CPU usage updating
-    return 11;
+    return 12;
   }
 
   static td::int32 get_thread_count() {
-    return 12;
+    return 13;
   }
 };
 

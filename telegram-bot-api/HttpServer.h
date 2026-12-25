@@ -67,10 +67,14 @@ class HttpServer final : public td::TcpListener::Callback {
   }
 
   void accept(td::SocketFd fd) final {
-    td::create_actor<td::HttpInboundConnection>("HttpInboundConnection", td::BufferedFd<td::SocketFd>(std::move(fd)),
-                                                MAX_IN_MEMORY_POST_SIZE, MAX_FILE_COUNT, IDLE_TIMEOUT, creator_(),
-                                                SharedData::get_slow_incoming_http_scheduler_id())
-        .release();
+    td::Scheduler::instance()->run_on_scheduler(
+        SharedData::get_incoming_http_scheduler_id(),
+        [fd = td::BufferedFd<td::SocketFd>(std::move(fd)), callback = creator_()]() mutable {
+          td::create_actor<td::HttpInboundConnection>("HttpInboundConnection", std::move(fd), MAX_IN_MEMORY_POST_SIZE,
+                                                      MAX_FILE_COUNT, IDLE_TIMEOUT, std::move(callback),
+                                                      SharedData::get_slow_incoming_http_scheduler_id())
+              .release();
+        });
   }
 
   void loop() final {
