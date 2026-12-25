@@ -33,7 +33,6 @@
 #include "td/utils/Time.h"
 #include "td/utils/utf8.h"
 
-#include <cstdlib>
 #include <utility>
 
 namespace telegram_bot_api {
@@ -9770,10 +9769,11 @@ void Client::fix_reply_markup_bot_user_ids(object_ptr<td_api::ReplyMarkup> &repl
         continue;
       }
       auto login_url_button = static_cast<td_api::inlineKeyboardButtonTypeLoginUrl *>(button->type_.get());
-      if (login_url_button->id_ % 1000 != 0 || login_url_button->id_ == 0) {
+      auto temp_bot_user_id = login_url_button->id_ >= 0 ? login_url_button->id_ : -login_url_button->id_ - 1;
+      if (temp_bot_user_id % 1000 != 0 || temp_bot_user_id == 0) {
         continue;
       }
-      auto it = temp_to_real_bot_user_id_.find(std::abs(login_url_button->id_));
+      auto it = temp_to_real_bot_user_id_.find(temp_bot_user_id);
       CHECK(it != temp_to_real_bot_user_id_.end());
       auto bot_user_id = it->second;
       CHECK(bot_user_id != 0);
