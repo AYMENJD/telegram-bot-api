@@ -18068,7 +18068,10 @@ void Client::do_set_webhook(PromisedQueryPtr query, bool was_deleted) {
 }
 
 void Client::on_webhook_certificate_copied(td::Status status) {
-  CHECK(active_webhook_set_query_);
+  if (!active_webhook_set_query_) {
+    // the query has already been failed in on_closed
+    return;
+  }
   if (status.is_error()) {
     return fail_query(500, "Internal Server Error: failed to save certificate", std::move(active_webhook_set_query_));
   }
