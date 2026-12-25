@@ -718,7 +718,7 @@ void WebhookActor::start_up() {
   if (fix_ip_address_ && !stop_flag_) {
     auto check_status = check_ip_address(ip_address_);
     if (check_status.is_error()) {
-      return on_error(std::move(check_status));
+      on_error(std::move(check_status));
     }
   }
 
