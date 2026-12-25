@@ -566,7 +566,10 @@ td::Status WebhookActor::send_update() {
   hc.add_header("Accept-Encoding", "gzip, deflate");
   auto r_header = hc.finish();
   if (r_header.is_error()) {
-    return td::Status::Error(400, "URL is too long");
+    td::Slice error = "URL is too long";
+    on_webhook_error(error);
+    on_update_error(event_id, error, 0);
+    return td::Status::OK();
   }
 
   auto &connection = *Connection::from_list_node(ready_connections_.get());
